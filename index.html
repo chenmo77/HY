@@ -1838,12 +1838,13 @@ function renderPane(id) {
     const isLink = /^https?:\/\//i.test(val);
     if (isAdmin()) return `
       <div class="field">
-        <label>邮箱</label>
-        <input id="sMail" type="text" value="${esc(c.email || '')}" placeholder="you@example.com">
+        <label>联系方式（邮箱或网址）</label>
+        <input id="sMail" type="text" value="${esc(val)}" placeholder="you@example.com 或 https://qm.qq.com/...">
+        <span class="tip">填邮箱：访客点击是写信。填 http(s) 网址（如 QQ 群链接）：访客点击会在新窗口打开。</span>
       </div>
       <div class="field">
         <label>附加说明（一行一段，可留空）</label>
-        <textarea id="sLines" rows="4" placeholder="例如：软件问题、链接失效都欢迎来信">${esc((c.lines || []).join('\n'))}</textarea>
+        <textarea id="sLines" rows="4" placeholder="例如：软件问题、链接失效都欢迎进群反馈">${esc((c.lines || []).join('\n'))}</textarea>
       </div>
       <div class="inline" style="margin-bottom:12px">
         <button class="btn primary" id="saveSite">保存</button>
@@ -1851,9 +1852,9 @@ function renderPane(id) {
       </div>`;
     return `<div class="about-lines">
       <p style="font-size:15px;font-weight:600;color:var(--fg)">联系站长</p>
-      ${val ? `<p>${isLink ? '加群 / 联系：' : '邮箱：'}<a href="${esc(isLink ? safeUrl(val) : 'mailto:' + val)}"${isLink ? ' target="_blank" rel="noopener noreferrer"' : ''} ...>` : ...}
+      ${val ? `<p>${isLink ? '加群 / 联系：' : '邮箱：'}<a href="${esc(isLink ? safeUrl(val) : 'mailto:' + val)}"${isLink ? ' target="_blank" rel="noopener noreferrer"' : ''} style="color:var(--accent);text-decoration:none;word-break:break-all">${esc(isLink ? val.replace(/^https?:\/\//i, '') : val)}</a></p>` : '<p style="color:var(--muted)">未填写联系方式</p>'}
       ${(c.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}
-      <p style="color:var(--muted);font-size:12px">软件问题、链接失效、合作建议都欢迎来信。</p>
+      <p style="color:var(--muted);font-size:12px">${isLink ? '点击上面的链接即可直接联系站长。' : '软件问题、链接失效、合作建议都欢迎来信。'}</p>
     </div>`;
   }
   // admin
