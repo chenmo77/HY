@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T14:11:55.543Z",
+  "updatedAt": "2026-12-22T14:35:24.077Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -792,7 +792,7 @@
             },
             {
               "label": "音源②",
-              "url": "https://ghproxy.net/https://github.com/Macrohard0001/lx-ikun-music-sources",
+              "url": "https://github.com/Macrohard0001/lx-ikun-music-sources",
               "hint": ""
             }
           ],
