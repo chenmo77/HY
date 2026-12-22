@@ -1708,9 +1708,35 @@ function openSettings(section) {
   open(section || 'theme');
 }
 
+function siteEditHTML(key, obj, label, hint) {
+  return `
+    <div class="field">
+      <label>${label}</label>
+      <input id="sTitle" type="text" maxlength="40" value="${esc(obj.title || '')}">
+    </div>
+    <div class="field">
+      <label>正文</label>
+      <textarea id="sLines" rows="6" placeholder="${esc(hint)}">${esc((obj.lines || []).join('\n'))}</textarea>
+      <span class="tip">${esc(hint)}</span>
+    </div>
+    <div class="inline" style="margin-bottom:12px">
+      <button class="btn primary" id="saveSite">保存</button>
+      <span class="tip">保存后要点底部「发布」才会同步到线上。</span>
+    </div>
+    <div class="hintbox">访客看到的就是这里填的内容，改完记得发布。</div>`;
+}
+
 function renderPane(id) {
   if (id === 'theme') {
     return `
+      ${isAdmin() ? `<div class="row">
+        <div class="rt"><b>站点名称</b><p>页头大字和浏览器标签标题</p></div>
+        <div class="rc wide"><div class="inline">
+          <input id="brandIn" type="text" maxlength="24" value="${esc((DATA.site.brand) || 'HellYell')}" style="max-width:130px">
+          <input id="tagIn" type="text" maxlength="40" value="${esc((DATA.site.tagline) || '')}" style="max-width:200px">
+          <button class="btn sm" id="brandSave">保存</button>
+        </div></div>
+      </div>` : ''}
       <div class="row">
         <div class="rt"><b>主题模式</b><p>跟随系统时，会随设备的亮暗设置自动切换</p></div>
         <div class="rc"><div class="seg" id="themeSeg">
@@ -1791,6 +1817,7 @@ function renderPane(id) {
   }
   if (id === 'about') {
     const a = (DATA && DATA.site.about) || { title: '关于本站', lines: [] };
+    if (isAdmin()) return siteEditHTML('about', a, '标题', '一行写一段，访客看到的就是这里的文字');
     return `<div class="about-lines">
       <p style="font-size:15px;font-weight:600;color:var(--fg)">${esc(a.title || '关于本站')}</p>
       ${(a.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}
@@ -1799,6 +1826,7 @@ function renderPane(id) {
   }
   if (id === 'notice') {
     const n = (DATA && DATA.site.notice) || { title: '通知公告', lines: [] };
+    if (isAdmin()) return siteEditHTML('notice', n, '标题', '一行写一条公告，例如：2026/3/16 更新 Win95 复古版');
     return `<div class="about-lines">
       <p style="font-size:15px;font-weight:600;color:var(--fg)">${esc(n.title || '通知公告')}</p>
       ${(n.lines || []).map(l => `<p>${esc(l)}</p>`).join('') || '<p style="color:var(--muted)">暂无公告</p>'}
@@ -1806,9 +1834,23 @@ function renderPane(id) {
   }
   if (id === 'contact') {
     const c = (DATA && DATA.site.contact) || { email: '' };
+    if (isAdmin()) return `
+      <div class="field">
+        <label>邮箱</label>
+        <input id="sMail" type="text" value="${esc(c.email || '')}" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label>附加说明（一行一段，可留空）</label>
+        <textarea id="sLines" rows="4" placeholder="例如：软件问题、链接失效都欢迎来信">${esc((c.lines || []).join('\n'))}</textarea>
+      </div>
+      <div class="inline" style="margin-bottom:12px">
+        <button class="btn primary" id="saveSite">保存</button>
+        <span class="tip">保存后要点底部「发布」才会同步到线上。</span>
+      </div>`;
     return `<div class="about-lines">
       <p style="font-size:15px;font-weight:600;color:var(--fg)">联系站长</p>
       ${c.email ? `<p>邮箱：<a href="mailto:${esc(c.email)}" style="color:var(--accent);text-decoration:none">${esc(c.email)}</a></p>` : '<p style="color:var(--muted)">未填写联系方式</p>'}
+      ${(c.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}
       <p style="color:var(--muted);font-size:12px">软件问题、链接失效、合作建议都欢迎来信。</p>
     </div>`;
   }
@@ -1851,6 +1893,29 @@ function renderPane(id) {
 }
 
 function bindPane(id, pane, ov, close) {
+  if (isAdmin() && id === 'theme') {
+    const bs = $('#brandSave', pane);
+    if (bs) bs.addEventListener('click', () => {
+      DATA.site.brand = ((($('#brandIn', pane) || {}).value) || '').trim() || 'HellYell';
+      DATA.site.tagline = ((($('#tagIn', pane) || {}).value) || '').trim();
+      commit(); close(); toast('站点名称已更新', 'ok');
+    });
+  }
+  if (isAdmin() && (id === 'about' || id === 'notice' || id === 'contact')) {
+    const sv = $('#saveSite', pane);
+    if (sv) sv.addEventListener('click', () => {
+      const lines = ((($('#sLines', pane) || {}).value) || '')
+        .split('\n').map(s => s.trim()).filter(Boolean);
+      if (id === 'contact') {
+        DATA.site.contact = { email: ((($('#sMail', pane) || {}).value) || '').trim(), lines };
+      } else {
+        const t = ((($('#sTitle', pane) || {}).value) || '').trim() ||
+          (id === 'about' ? '关于本站' : '通知公告');
+        DATA.site[id] = { title: t, lines };
+      }
+      commit(); close(); toast('已保存，点底部「发布」同步到线上', 'ok');
+    });
+  }
   if (id === 'theme') {
     $$('#themeSeg button', pane).forEach(b => b.addEventListener('click', () => {
       ui.theme = b.dataset.t; saveView(); applyTheme();
