@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T13:36:09.053Z",
+  "updatedAt": "2026-12-22T14:11:55.543Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -159,13 +159,8 @@
           "iconUrl": "",
           "links": [
             {
-              "label": "Wub官",
+              "label": "Wub官网",
               "url": "https://www.sordum.org/9470/windows-update-blocker-v1-8/",
-              "hint": ""
-            },
-            {
-              "label": "Wub网盘",
-              "url": "https://iptvindex.lanzn.com/iYzHI3ks6h5a",
               "hint": ""
             },
             {
@@ -352,7 +347,7 @@
               "hint": "密码6666"
             },
             {
-              "label": "7-Zip",
+              "label": "7-Zip官网",
               "url": "https://www.7-zip.org/",
               "hint": ""
             }
@@ -368,6 +363,11 @@
           "icon": "🌐",
           "iconUrl": "",
           "links": [
+            {
+              "label": "官网",
+              "url": "https://explore.microsoft.com/zh-cn/edge/download",
+              "hint": ""
+            },
             {
               "label": "官方版",
               "url": "https://www.423down.com/9450.html",
@@ -547,11 +547,6 @@
               "label": "官网",
               "url": "https://www.wps.cn",
               "hint": ""
-            },
-            {
-              "label": "粤政易定制版",
-              "url": "https://xtbg.gdzwfw.gov.cn/wpspkg/wpsupdate/prd-gdzwfw-pc-wps.exe",
-              "hint": ""
             }
           ],
           "command": "",
@@ -566,6 +561,11 @@
           "iconUrl": "",
           "links": [
             {
+              "label": "2016精简版",
+              "url": "https://www.ghxi.com/office4n1.html",
+              "hint": ""
+            },
+            {
               "label": "Office Tool Plus",
               "url": "https://otp.landian.vip/zh-cn/",
               "hint": ""
@@ -573,11 +573,6 @@
             {
               "label": "C2R Install",
               "url": "https://www.ghxi.com/officec2rins.html",
-              "hint": ""
-            },
-            {
-              "label": "2016精简版",
-              "url": "https://www.ghxi.com/office4n1.html",
               "hint": ""
             }
           ],
@@ -635,7 +630,7 @@
               "hint": ""
             },
             {
-              "label": "剪映自用版",
+              "label": "剪映PJ版",
               "url": "https://pan.quark.cn/s/28c4ad7e249f",
               "hint": ""
             }
@@ -674,7 +669,7 @@
           "id": "g_fun-mxycfqti",
           "name": "直播",
           "desc": "",
-          "icon": "🔗",
+          "icon": "📺",
           "iconUrl": "",
           "links": [
             {
@@ -771,6 +766,77 @@
             {
               "label": "看看报纸",
               "url": "https://iptvindex.lanzn.com/ivZ3f3ktcauf",
+              "hint": ""
+            }
+          ],
+          "command": "",
+          "commandLabel": "复制命令",
+          "note": ""
+        },
+        {
+          "id": "g_fun-mxyrsms5",
+          "name": "iKun Music",
+          "desc": "LX Music可下载音乐版",
+          "icon": "🎼",
+          "iconUrl": "",
+          "links": [
+            {
+              "label": "Github",
+              "url": "https://github.com/ikunshare/ikun-music-desktop/releases",
+              "hint": ""
+            },
+            {
+              "label": "音源①",
+              "url": "https://awaw.cc/post/lx-music-source",
+              "hint": ""
+            },
+            {
+              "label": "音源②",
+              "url": "https://ghproxy.net/https://github.com/Macrohard0001/lx-ikun-music-sources",
+              "hint": ""
+            }
+          ],
+          "command": "https://ghproxy.net/raw.githubusercontent.com/pdone/lx-music-source/main/lx/latest.js",
+          "commandLabel": "复制命令",
+          "note": ""
+        },
+        {
+          "id": "g_fun-mxys15mq",
+          "name": "LX Music",
+          "desc": "",
+          "icon": "🎵",
+          "iconUrl": "",
+          "links": [
+            {
+              "label": "正常版",
+              "url": "https://github.com/lyswhut/lx-music-desktop",
+              "hint": ""
+            },
+            {
+              "label": "Plus版",
+              "url": "https://github.com/dlvkz/lx-music-plus",
+              "hint": ""
+            },
+            {
+              "label": "音源",
+              "url": "https://github.com/pdone/lx-music-source",
+              "hint": ""
+            }
+          ],
+          "command": "",
+          "commandLabel": "复制命令",
+          "note": ""
+        },
+        {
+          "id": "g_fun-mxyrtyla",
+          "name": "GD音乐台",
+          "desc": "",
+          "icon": "🎸",
+          "iconUrl": "",
+          "links": [
+            {
+              "label": "点击直达",
+              "url": "https://music.gdstudio.org/",
               "hint": ""
             }
           ],
