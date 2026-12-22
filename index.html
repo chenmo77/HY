@@ -691,10 +691,17 @@ select{appearance:none;background-image:none}
    ============================================================ */
 const CFG = {
   owner: 'chenmo77',
-  repo: 'dh',
+  repo: 'HY',
   path: 'data.json',
   branch: ''          // 登录后自动读取仓库默认分支
 };
+/* 允许在「设置 → 管理员」里改仓库，改完记在本机，优先于上面的默认值 */
+try {
+  const _r = localStorage.getItem('hellvell.repo');
+  if (_r && /^[\w.-]+\/[\w.-]+$/.test(_r)) {
+    const _p = _r.split('/'); CFG.owner = _p[0]; CFG.repo = _p[1];
+  }
+} catch (e) {}
 const LS = {
   token: 'hellvell.pat',
   draft: 'hellvell.draft',
@@ -1821,9 +1828,14 @@ function renderPane(id) {
       </div>`;
   }
   return `<div class="field">
+      <label>GitHub 仓库</label>
+      <input id="repoInput" type="text" placeholder="用户名/仓库名" value="${esc(CFG.owner)}/${esc(CFG.repo)}" autocomplete="off">
+      <span class="tip">格式 <b>用户名/仓库名</b>，例如 chenmo77/HY。改了这里就不用动代码。</span>
+    </div>
+    <div class="field">
       <label>GitHub Token</label>
       <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off">
-      <span class="tip">需要 Fine-grained token，仅授权 ${esc(CFG.owner)}/${esc(CFG.repo)}，权限勾选 Contents: Read and write。</span>
+      <span class="tip">需要 Fine-grained token，仅授权上面这个仓库，权限勾选 Contents: Read and write。</span>
     </div>
     <div class="inline" style="margin-bottom:14px"><button class="btn primary" id="loginBtn">登录</button><span class="tip">登录后即可在页面里增删改，点底部「发布」写回仓库。</span></div>
     <div class="hintbox">
@@ -1920,6 +1932,20 @@ function bindPane(id, pane, ov, close) {
       if (p) p.addEventListener('click', () => { close(); publish(); });
     } else {
       const go = async () => {
+        const rv = (($('#repoInput', pane) || {}).value || '').trim();
+        if (rv) {
+          const m = rv.replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '').split('/');
+          if (m.length !== 2 || !m[0] || !m[1]) return toast('仓库格式应为 用户名/仓库名', 'err');
+          if (m[0] !== CFG.owner || m[1] !== CFG.repo) {
+            CFG.owner = m[0]; CFG.repo = m[1];
+            try {
+              localStorage.setItem('hellvell.repo', CFG.owner + '/' + CFG.repo);
+              localStorage.removeItem(LS.draft);          // 换仓库后旧草稿作废
+            } catch (e) {}
+            remoteSha = null; branch = '';
+            if (DATA) BASE = JSON.stringify(DATA);        // 视为干净，登录后以新仓库内容为准
+          }
+        }
         const v = ($('#patInput', pane).value || '').trim();
         if (!v) return toast('请粘贴 Token', 'err');
         const btn = $('#loginBtn', pane);
