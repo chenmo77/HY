@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T08:05:41.995Z",
+  "updatedAt": "2026-12-22T08:18:30.672Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
     "about": {
       "title": "关于本站",
       "lines": [
-        "Windows必备软件集合",
-        "2026.12.22 版本2.0",
-        "2026.03.16 版本 1.0"
+        "HellYell.com - Windows必备软件集合",
+        "2026.12.22 发布版本 2.0",
+        "2026.03.16 发布版本 1.0"
       ]
     },
     "notice": {
