@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T12:39:59.720Z",
+  "updatedAt": "2026-12-22T12:41:25.393Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -157,22 +157,22 @@
           "iconUrl": "",
           "links": [
             {
-              "label": "Wub官网",
+              "label": "Wub官",
               "url": "https://www.sordum.org/9470/windows-update-blocker-v1-8/",
               "hint": ""
             },
             {
-              "label": "Wub网盘下载",
+              "label": "Wub网盘",
               "url": "https://iptvindex.lanzn.com/iYzHI3ks6h5a",
               "hint": ""
             },
             {
-              "label": "关闭自动更新",
+              "label": "关闭更新",
               "url": "https://wwbcp.lanzoul.com/iBv96427yptc",
               "hint": ""
             },
             {
-              "label": "WUPT暂停更新",
+              "label": "WUPT",
               "url": "https://iptvindex.lanzn.com/ijvCL4khblaj",
               "hint": "密码 6666"
             }
