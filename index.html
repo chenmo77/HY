@@ -1834,6 +1834,8 @@ function renderPane(id) {
   }
   if (id === 'contact') {
     const c = (DATA && DATA.site.contact) || { email: '' };
+    const val = (c.email || '').trim();
+    const isLink = /^https?:\/\//i.test(val);
     if (isAdmin()) return `
       <div class="field">
         <label>邮箱</label>
@@ -1849,7 +1851,7 @@ function renderPane(id) {
       </div>`;
     return `<div class="about-lines">
       <p style="font-size:15px;font-weight:600;color:var(--fg)">联系站长</p>
-      ${c.email ? `<p>邮箱：<a href="mailto:${esc(c.email)}" style="color:var(--accent);text-decoration:none">${esc(c.email)}</a></p>` : '<p style="color:var(--muted)">未填写联系方式</p>'}
+      ${val ? `<p>${isLink ? '加群 / 联系：' : '邮箱：'}<a href="${esc(isLink ? safeUrl(val) : 'mailto:' + val)}"${isLink ? ' target="_blank" rel="noopener noreferrer"' : ''} ...>` : ...}
       ${(c.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}
       <p style="color:var(--muted);font-size:12px">软件问题、链接失效、合作建议都欢迎来信。</p>
     </div>`;
