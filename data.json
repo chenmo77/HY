@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T12:58:13.965Z",
+  "updatedAt": "2026-12-22T13:36:09.053Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -242,11 +242,6 @@
             {
               "label": "StartAllBack",
               "url": "https://www.cmdpe.com/post/109.html",
-              "hint": ""
-            },
-            {
-              "label": "测试",
-              "url": "https://baidu.com",
               "hint": ""
             }
           ],
