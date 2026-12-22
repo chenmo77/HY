@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T07:56:06.534Z",
+  "updatedAt": "2026-12-22T08:05:41.995Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -8,14 +8,16 @@
       "title": "关于本站",
       "lines": [
         "Windows必备软件集合",
+        "2026.12.22 版本2.0",
         "2026.03.16 版本 1.0"
       ]
     },
     "notice": {
       "title": "通知公告",
       "lines": [
-        "2026/3/16 更新Win95复古版",
-        "2022/2/22 建站"
+        "2026.12.22 更新AnGe-Panel版式",
+        "2026.3.16 更新Win95复古版",
+        "2022.2.22 建站"
       ]
     },
     "contact": {
@@ -91,11 +93,6 @@
             {
               "label": "下载",
               "url": "https://www.123pan.com/s/HQeA-w71Sh",
-              "hint": ""
-            },
-            {
-              "label": "测试",
-              "url": "https://baidu.com",
               "hint": ""
             }
           ],
