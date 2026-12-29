@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T09:26:20.108Z",
+  "updatedAt": "2026-12-29T11:17:00.220Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -849,8 +849,8 @@
           "id": "gmy8hnlq4-my8hu9l8",
           "name": "HellYell电台",
           "desc": "让美好发声！",
-          "icon": "🔗",
-          "iconUrl": "https://hellyell.com/favicon.ico",
+          "icon": "",
+          "iconUrl": "https://hellyell.com/img/hyradio.svg",
           "url": "https://radio.hellyell.com",
           "target": "_blank",
           "pinned": false,
