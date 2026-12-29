@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T12:07:24.530Z",
+  "updatedAt": "2026-12-29T12:10:08.106Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -637,7 +637,7 @@
     {
       "id": "g_fun",
       "name": "娱乐",
-      "desc": "听歌·视频·阅读·游戏",
+      "desc": "直播·点播·阅读·听歌",
       "mode": "nav",
       "collapsed": false,
       "items": [
