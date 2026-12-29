@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T11:40:28.323Z",
+  "updatedAt": "2026-12-29T11:44:40.523Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -877,6 +877,17 @@
           "target": "_blank",
           "pinned": false,
           "note": ""
+        },
+        {
+          "id": "gmy8hnlq4-my8n1npv",
+          "name": "小众软件",
+          "desc": "分享免费、小巧、实用、有趣、绿色的软件",
+          "icon": "",
+          "iconUrl": "https://icon.horse/icon/www.appinn.com",
+          "url": "https://www.appinn.com/",
+          "target": "_blank",
+          "pinned": false,
+          "note": ""
         }
       ]
     },
@@ -908,6 +919,17 @@
           "target": "_blank",
           "pinned": false,
           "note": ""
+        },
+        {
+          "id": "gmy8go1f9-my8mz8zy",
+          "name": "无聊网站任意门",
+          "desc": "摸鱼好去处",
+          "icon": "",
+          "iconUrl": "https://icon.horse/icon/theuselessweb.com",
+          "url": "https://theuselessweb.com/",
+          "target": "_blank",
+          "pinned": false,
+          "note": ""
         }
       ]
     },
@@ -918,28 +940,6 @@
       "mode": "bookmark",
       "collapsed": false,
       "items": [
-        {
-          "id": "web-2",
-          "name": "小众软件",
-          "desc": "发现更多有趣软件",
-          "icon": "",
-          "iconUrl": "https://icon.horse/icon/appinn.com",
-          "url": "https://www.appinn.com",
-          "pinned": false,
-          "target": "_blank",
-          "note": ""
-        },
-        {
-          "id": "web-3",
-          "name": "GitHub",
-          "desc": "开源项目聚集地",
-          "icon": "",
-          "iconUrl": "https://img.icons8.com/ios-filled/32/github.png",
-          "url": "https://github.com",
-          "pinned": false,
-          "target": "_blank",
-          "note": ""
-        },
         {
           "id": "web-4",
           "name": "Emojiall",
@@ -969,17 +969,6 @@
           "icon": "",
           "iconUrl": "https://haikei.app/favicon.ico",
           "url": "https://app.haikei.app/",
-          "pinned": false,
-          "target": "_blank",
-          "note": ""
-        },
-        {
-          "id": "web-7",
-          "name": "IPTVindex",
-          "desc": "直播点播 想看就看",
-          "icon": "",
-          "iconUrl": "https://iptvindex.com/favicon.ico",
-          "url": "https://iptvindex.com/",
           "pinned": false,
           "target": "_blank",
           "note": ""
@@ -1057,17 +1046,6 @@
           "icon": "🆙",
           "iconUrl": "",
           "url": "https://fakeupdate.net/",
-          "pinned": false,
-          "target": "_blank",
-          "note": ""
-        },
-        {
-          "id": "web-16",
-          "name": "无聊网站任意门",
-          "desc": "摸鱼好去处",
-          "icon": "",
-          "iconUrl": "https://theuselessweb.com/favicon.ico",
-          "url": "https://theuselessweb.com/",
           "pinned": false,
           "target": "_blank",
           "note": ""
