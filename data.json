@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T08:49:49.349Z",
+  "updatedAt": "2026-12-29T09:11:05.436Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -870,10 +870,10 @@
       "items": [
         {
           "id": "gmy8go1f9-my8goo7p",
-          "name": "Poki宝玩",
-          "desc": "",
-          "icon": "❤️",
-          "iconUrl": "",
+          "name": "Poki（宝玩）",
+          "desc": "免费在线小游戏 - 马上玩！",
+          "icon": "",
+          "iconUrl": "https://poki.com/favicon.ico",
           "url": "https://poki.com/zh",
           "target": "_blank",
           "pinned": false,
@@ -882,9 +882,9 @@
         {
           "id": "gmy8go1f9-my8gpb06",
           "name": "玩牌",
-          "desc": "",
-          "icon": "🪙",
-          "iconUrl": "",
+          "desc": "免费在线扑克牌游戏 无需下载 打开即玩",
+          "icon": "",
+          "iconUrl": "https://wanpai.fun/favicon.ico",
           "url": "https://wanpai.fun/zh-CN/",
           "target": "_blank",
           "pinned": false,
