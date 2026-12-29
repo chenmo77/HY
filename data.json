@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T11:17:00.220Z",
+  "updatedAt": "2026-12-29T11:30:46.467Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -872,7 +872,7 @@
           "name": "探索TV",
           "desc": "发现更美！",
           "icon": "🔗",
-          "iconUrl": "",
+          "iconUrl": "https://hellyell.com/img/tansuotvlogo.jpg",
           "url": "https://tansuo.tv",
           "target": "_blank",
           "pinned": false,
