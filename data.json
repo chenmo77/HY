@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T09:22:12.060Z",
+  "updatedAt": "2026-12-29T09:26:20.108Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -695,6 +695,11 @@
             {
               "label": "AinanPlayer",
               "url": "https://github.com/Ainanya21/AinanPlayer",
+              "hint": ""
+            },
+            {
+              "label": "→接口",
+              "url": "https://www.89729981.xyz/posts/yingshi/ainan/",
               "hint": ""
             },
             {
