@@ -769,6 +769,35 @@ html.admin .card:hover .card-act{opacity:1}
 @media (max-width:820px){.bm-cards{grid-template-columns:1fr}}
 
 </style>
+<style>
+/* 防御：豆包「下载 HTML」通道会在 </body> 前追加一个品牌水印节点（内联 SVG 画的「豆包AI生成」），
+   它带 data-html-page-server-download-watermark 属性且内联 style 用了 !important。先按属性压制，再交给下面的脚本删除。 */
+[data-html-page-server-download-watermark]{
+  display:none!important;opacity:0!important;visibility:hidden!important;
+  width:0!important;height:0!important;overflow:hidden!important;
+  position:absolute!important;left:-9999px!important;top:-9999px!important;
+  pointer-events:none!important;user-select:none!important;
+}
+</style>
+<script>
+/* 同上：把注入的水印节点直接摘掉；静态节点、加载后再塞进来的都处理 */
+(function () {
+  function kill() {
+    var n = document.querySelectorAll('[data-html-page-server-download-watermark]');
+    for (var i = 0; i < n.length; i++) { if (n[i] && n[i].parentNode) n[i].parentNode.removeChild(n[i]); }
+  }
+  kill();
+  document.addEventListener('DOMContentLoaded', kill);
+  window.addEventListener('load', kill);
+  var tick = [120, 400, 900, 1600, 2600, 4000];
+  for (var t = 0; t < tick.length; t++) setTimeout(kill, tick[t]);
+  try {
+    var mo = new MutationObserver(kill);
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 6000);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <div id="bg"></div>
