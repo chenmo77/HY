@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T11:31:57.091Z",
+  "updatedAt": "2026-12-29T11:39:07.795Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -97,7 +97,7 @@
         },
         {
           "id": "system-3",
-          "name": "激活",
+          "name": "激活Win&Office",
           "desc": "",
           "icon": "🔑",
           "iconUrl": "",
@@ -239,7 +239,7 @@
         },
         {
           "id": "system-9",
-          "name": "卸载",
+          "name": "卸载软件",
           "desc": "",
           "icon": "🗑️",
           "iconUrl": "",
@@ -660,7 +660,7 @@
       "items": [
         {
           "id": "g_fun-mxycfqti",
-          "name": "直播",
+          "name": "电视直播",
           "desc": "",
           "icon": "📺",
           "iconUrl": "",
@@ -687,7 +687,7 @@
         },
         {
           "id": "fun-3",
-          "name": "点播",
+          "name": "影视点播",
           "desc": "",
           "icon": "📺",
           "iconUrl": "",
@@ -746,7 +746,7 @@
         },
         {
           "id": "fun-8",
-          "name": "阅读",
+          "name": "阅读书籍",
           "desc": "",
           "icon": "📚︎",
           "iconUrl": "",
@@ -801,13 +801,13 @@
         {
           "id": "g_fun-mxys15mq",
           "name": "LX Music",
-          "desc": "",
+          "desc": "免费开源的音乐查找工具",
           "icon": "🎵",
-          "iconUrl": "",
+          "iconUrl": "https://icon.horse/icon/lxmusic.toside.cn",
           "links": [
             {
               "label": "正常版",
-              "url": "https://github.com/lyswhut/lx-music-desktop",
+              "url": "https://lxmusic.toside.cn/",
               "hint": ""
             },
             {
