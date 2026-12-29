@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T11:44:40.523Z",
+  "updatedAt": "2026-12-29T11:50:13.434Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -803,10 +803,10 @@
           "name": "LX Music",
           "desc": "免费开源的音乐查找工具",
           "icon": "",
-          "iconUrl": "https://icon.horse/icon/lxmusic.toside.cn",
+          "iconUrl": "https://hellyell.com/img/lxmusic.ico",
           "links": [
             {
-              "label": "正常版",
+              "label": "原版",
               "url": "https://lxmusic.toside.cn/",
               "hint": ""
             },
