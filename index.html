@@ -719,6 +719,29 @@ select{appearance:none;background-image:none}
   .tb-inner{padding:14px 20px 0}
 }
 
+
+/* 管理员的条目操作按钮（卡片 + 宫格） */
+.card{position:relative}
+.card-act{position:absolute;top:10px;right:10px;display:flex;gap:6px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:3}
+.card:hover .card-act,.card:focus-within .card-act{opacity:1;pointer-events:auto}
+.card-act .mini{
+  width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--edge);
+  display:grid;place-items:center;color:var(--fg);padding:0;line-height:1;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.card-act .mini svg{width:13px;height:13px;display:block}
+.card-act .mini:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.card-act .mini.danger:hover{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}
+.card-head{padding-right:62px}
+
+.tile{position:relative}
+html.admin .card-act{opacity:0}
+html.admin .card:hover .card-act{opacity:1}
+@media (hover:none){
+  .card-act{opacity:.92;pointer-events:auto}
+  .card-head{padding-right:64px}
+}
+
 </style>
 </head>
 <body>
@@ -1064,14 +1087,14 @@ function groupHTML(g, items, isCollapsed) {
 function gridHTML(g, items) {
   const admin = isAdmin();
   return `<div class="grid">${items.map(it => {
-    const multi = (it.links || []).length > 1 || !!it.command;
+    const multi = (it.links || []).length > 1 || !!it.command || admin;
     return `
       <div class="tile" data-gid="${esc(g.id)}" data-id="${esc(it.id)}" ${admin ? 'draggable="true"' : ''}>
         <button class="tile-main" data-act="open" data-gid="${esc(g.id)}" data-id="${esc(it.id)}" title="${esc(it.name)}${it.desc ? ' · ' + esc(it.desc) : ''}">
           <span class="tile-icon">${iconHTML(it)}</span>
           <span class="tile-name">${esc(it.name)}</span>
         </button>
-        ${multi ? `<button class="tile-more" data-act="more" data-gid="${esc(g.id)}" data-id="${esc(it.id)}" title="所有链接" aria-label="所有链接">⋯</button>` : ''}
+        ${multi ? `<button class="tile-more" data-act="more" data-gid="${esc(g.id)}" data-id="${esc(it.id)}" title="${admin && multi ? '链接 / 编辑 / 删除' : '所有链接'}" aria-label="所有链接">⋯</button>` : ''}
       </div>`;
   }).join('')}</div>`;
 }
@@ -1080,6 +1103,10 @@ function cardsHTML(g, items) {
   const admin = isAdmin();
   return `<div class="cards">${items.map(it => `
     <article class="card" data-gid="${esc(g.id)}" data-id="${esc(it.id)}" ${admin ? 'draggable="true"' : ''}>
+      ${admin ? `<div class="card-act">
+        <button class="mini" data-act="edit" data-gid="${esc(g.id)}" data-id="${esc(it.id)}" title="编辑此条目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button>
+        <button class="mini danger" data-act="del" data-gid="${esc(g.id)}" data-id="${esc(it.id)}" title="删除此条目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/></svg></button>
+      </div>` : ''}
       <div class="card-head">
         <span class="card-ico">${iconHTML(it)}</span>
         <div>
