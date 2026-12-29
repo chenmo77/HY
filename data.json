@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T09:11:05.436Z",
+  "updatedAt": "2026-12-29T09:22:12.060Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -295,7 +295,7 @@
     },
     {
       "id": "g_must",
-      "name": "必装",
+      "name": "工具",
       "desc": "输入法·解压缩·浏览器·安全·下载",
       "mode": "nav",
       "collapsed": false,
@@ -819,44 +819,58 @@
           "command": "",
           "commandLabel": "复制命令",
           "note": ""
-        },
+        }
+      ]
+    },
+    {
+      "id": "gmy8hnlq4",
+      "name": "特别推荐",
+      "desc": "",
+      "mode": "bookmark",
+      "collapsed": false,
+      "items": [
         {
-          "id": "g_fun-mxyrtyla",
-          "name": "GD音乐台",
-          "desc": "",
-          "icon": "🎸",
-          "iconUrl": "",
-          "links": [
-            {
-              "label": "点击直达",
-              "url": "https://music.gdstudio.org/",
-              "hint": ""
-            }
-          ],
-          "command": "",
-          "commandLabel": "复制命令",
+          "id": "gmy8hnlq4-my8hq8c4",
+          "name": "HellYell网盘",
+          "desc": "密码：6666",
+          "icon": "",
+          "iconUrl": "https://hellyell.com/favicon.ico",
+          "url": "https://iptvindex.lanzn.com/b00zyv7m4f",
+          "target": "_blank",
+          "pinned": false,
           "note": ""
         },
         {
-          "id": "fun-9",
-          "name": "在线游戏",
-          "desc": "",
-          "icon": "🕹️",
+          "id": "gmy8hnlq4-my8hu9l8",
+          "name": "HellYell电台",
+          "desc": "让美好发声！",
+          "icon": "🔗",
+          "iconUrl": "https://hellyell.com/favicon.ico",
+          "url": "https://radio.hellyell.com",
+          "target": "_blank",
+          "pinned": false,
+          "note": ""
+        },
+        {
+          "id": "gmy8hnlq4-my8hssik",
+          "name": "IPTVindex",
+          "desc": "简洁好用的安卓娱乐应用索引",
+          "icon": "🔗",
+          "iconUrl": "https://iptvindex.com/favicon.ico",
+          "url": "https://iptvindex.com",
+          "target": "_blank",
+          "pinned": false,
+          "note": ""
+        },
+        {
+          "id": "gmy8hnlq4-my8hz1h0",
+          "name": "探索TV",
+          "desc": "发现更美！",
+          "icon": "🔗",
           "iconUrl": "",
-          "links": [
-            {
-              "label": "Poki宝玩",
-              "url": "https://poki.com/zh",
-              "hint": ""
-            },
-            {
-              "label": "扑克",
-              "url": "https://wanpai.fun/zh-CN/",
-              "hint": ""
-            }
-          ],
-          "command": "",
-          "commandLabel": "复制命令",
+          "url": "https://tansuo.tv",
+          "target": "_blank",
+          "pinned": false,
           "note": ""
         }
       ]
@@ -894,22 +908,11 @@
     },
     {
       "id": "g_web",
-      "name": "有趣",
-      "desc": "好玩网站·点击直达",
+      "name": "好玩有趣",
+      "desc": "",
       "mode": "bookmark",
       "collapsed": false,
       "items": [
-        {
-          "id": "web-1",
-          "name": "Win必装软件-网盘",
-          "desc": "密码：6666",
-          "icon": "",
-          "iconUrl": "https://hellyell.com/favicon.ico",
-          "url": "https://iptvindex.lanzn.com/b00zyv7m4f",
-          "pinned": false,
-          "target": "_blank",
-          "note": ""
-        },
         {
           "id": "web-2",
           "name": "小众软件",
@@ -972,17 +975,6 @@
           "icon": "",
           "iconUrl": "https://iptvindex.com/favicon.ico",
           "url": "https://iptvindex.com/",
-          "pinned": false,
-          "target": "_blank",
-          "note": ""
-        },
-        {
-          "id": "web-8",
-          "name": "HellYell",
-          "desc": "让美好发声 电台 导航",
-          "icon": "",
-          "iconUrl": "https://hellyell.com/favicon.ico",
-          "url": "https://hellyell.com/",
           "pinned": false,
           "target": "_blank",
           "note": ""
