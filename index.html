@@ -1113,10 +1113,12 @@ function engineName() {
 function iconHTML(it) {
   const url = it.iconUrl || '';
   const fb = it.icon || (it.name || '?').trim().charAt(0) || '•';
-  const img = url
-    ? `<img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
-    : '';
-  return `<span class="ico-wrap"><span class="ico-fb">${esc(fb)}</span>${img}</span>`;
+  /* 有图标地址时，文字/emoji 兜底先隐藏：等图片真加载失败再显出来，
+     否则透明图（如 ico/png）后面会透出兜底字母，看起来像图标底下压了个字 */
+  if (!url) return `<span class="ico-wrap"><span class="ico-fb">${esc(fb)}</span></span>`;
+  return `<span class="ico-wrap"><span class="ico-fb" style="display:none">${esc(fb)}</span>`
+    + `<img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" `
+    + `onerror="this.style.display='none';this.previousElementSibling.style.display=''"></span>`;
 }
 
 function groupHTML(g, items, isCollapsed) {
