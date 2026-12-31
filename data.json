@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T12:10:08.106Z",
+  "updatedAt": "2026-12-31T14:36:14.804Z",
   "site": {
     "brand": "HellYell",
     "tagline": "Win 必装软件集合",
@@ -689,10 +689,15 @@
               "label": "PandaTv",
               "url": "https://github.com/7788dev/PandaTv",
               "hint": ""
+            },
+            {
+              "label": "CupO-X",
+              "url": "https://github.com/kbykb/CupO-X",
+              "hint": ""
             }
           ],
-          "command": "",
-          "commandLabel": "复制命令",
+          "command": "https://gh-proxy.org/https://gist.githubusercontent.com/kbykb/f20276d7e08acf51ca0f5cfc4b1c640f/raw/cupo_x_sources_online.json",
+          "commandLabel": "复制CupO-X接口",
           "note": ""
         },
         {
